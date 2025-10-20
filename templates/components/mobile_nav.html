@@ -1,0 +1,42 @@
+<div x-data="{ open: false }" @toggle-mobile-nav.window="open = !open">
+    <div
+        x-cloak
+        x-show="open"
+        x-transition.opacity
+        class="fixed inset-0 z-30 bg-slate-950/70 backdrop-blur-sm"
+        @click="open = false"
+    ></div>
+    <aside
+        x-cloak
+        x-show="open"
+        x-transition
+        class="fixed top-0 right-0 z-40 h-full w-72 bg-slate-900 text-white shadow-xl ring-1 ring-white/10"
+    >
+        <div class="flex h-full flex-col">
+            <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+                <div>
+                    <p class="text-xs uppercase tracking-wide text-slate-300/80">Masuk sebagai</p>
+                    <p class="text-base font-semibold text-white">{{ current_user.name if current_user.is_authenticated else '' }}</p>
+                </div>
+                <button @click="open = false" class="grid h-10 w-10 place-items-center rounded-xl border border-white/15 bg-white/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 18 6m0 12L6 6" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex-1 space-y-2 px-6 py-6 text-sm font-semibold">
+                <a href="{{ url_for('dashboard.overview') }}" class="mobile-nav-link">Dashboard</a>
+                <a href="{{ url_for('cards.list_cards') }}" class="mobile-nav-link">Kartu</a>
+                <a href="{{ url_for('documents.list_documents') }}" class="mobile-nav-link">Dokumen</a>
+            </nav>
+            <div class="px-6 pb-6">
+                <form action="{{ url_for('auth.logout') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="w-full rounded-xl bg-red-500/85 py-3 text-sm font-semibold text-white transition hover:bg-red-500">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </aside>
+</div>

@@ -1,0 +1,41 @@
+{% extends 'layouts/auth.html' %}
+{% block title %}Masuk · Ciben Wallet{% endblock %}
+{% block content %}
+<div class="card-glass rounded-3xl border border-white/20 backdrop-blur-2xl p-8 shadow-2xl">
+    <div class="flex items-center gap-3 mb-6">
+        <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-400 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10.75V8.5a2.5 2.5 0 012.5-2.5h13A2.5 2.5 0 0121 8.5v7a2.5 2.5 0 01-2.5 2.5H5.5A2.5 2.5 0 013 15.5v-2.25m0 0h12m-12 0v-3.5A2.25 2.25 0 015.25 7.5h7.5" />
+            </svg>
+        </div>
+        <div>
+            <h1 class="text-2xl font-semibold text-white">Selamat datang kembali</h1>
+            <p class="text-sm text-slate-200/70">Masuk untuk mengakses dompet digital Anda.</p>
+        </div>
+    </div>
+    <form method="post" class="space-y-5">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.username.label(class_='text-sm font-medium text-slate-200') }}
+            {{ form.username(class_='mt-1 w-full rounded-xl border border-white/20 bg-white/5 text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:border-transparent') }}
+            {% if form.username.errors %}
+                <p class="mt-1 text-sm text-red-300">{{ form.username.errors[0] }}</p>
+            {% endif %}
+        </div>
+        <div>
+            {{ form.password.label(class_='text-sm font-medium text-slate-200') }}
+            {{ form.password(class_='mt-1 w-full rounded-xl border border-white/20 bg-white/5 text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:border-transparent') }}
+            {% if form.password.errors %}
+                <p class="mt-1 text-sm text-red-300">{{ form.password.errors[0] }}</p>
+            {% endif %}
+        </div>
+        <div>
+            {{ form.submit(class_='w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 text-white font-semibold shadow-xl shadow-emerald-800/30 hover:shadow-emerald-700/50 transition') }}
+        </div>
+    </form>
+    <p class="mt-6 text-sm text-slate-200/80 text-center">
+        Belum punya akun?
+        <a href="{{ url_for('auth.register') }}" class="font-semibold text-emerald-300 hover:text-emerald-200">Daftar sekarang</a>
+    </p>
+</div>
+{% endblock %}

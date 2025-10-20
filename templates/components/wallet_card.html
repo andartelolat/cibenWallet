@@ -1,0 +1,31 @@
+{% set gradients = {
+    'indigo': 'from-indigo-500 via-purple-500 to-slate-900',
+    'emerald': 'from-emerald-500 via-teal-500 to-slate-900',
+    'slate': 'from-slate-500 via-slate-700 to-slate-900',
+    'purple': 'from-purple-500 via-fuchsia-500 to-slate-900',
+    'amber': 'from-amber-500 via-orange-500 to-slate-900'
+} %}
+{% set bg_gradient = gradients.get(card.color, gradients['indigo']) %}
+<article class="relative overflow-hidden rounded-3xl border border-white/20 shadow-2xl p-6 text-white bg-gradient-to-br {{ bg_gradient }}">
+    {% if card.card_image %}
+        <div class="absolute inset-0 opacity-30 pointer-events-none">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ url_for('cards.card_image', card_id=card.id) }}');"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900/70 to-transparent"></div>
+        </div>
+    {% endif %}
+    <div class="relative z-10 flex justify-between items-start">
+        <div class="flex flex-col gap-1">
+            <span class="text-xs uppercase tracking-widest text-white/80">{{ card.card_type|replace('_', ' ') }}</span>
+            <h3 class="text-lg font-semibold">{{ card.holder_name }}</h3>
+        </div>
+        <div class="card-chip"></div>
+    </div>
+    <p class="mask-number text-lg mt-6 tracking-[0.4em]">{{ card.masked_identifier() }}</p>
+    <div class="mt-6 flex items-center justify-between text-xs text-white/80">
+        <span>{{ card.issuer or 'Tidak ada penerbit' }}</span>
+        <span>{{ card.created_at.strftime('%d %b %Y') }}</span>
+    </div>
+    {% if card.notes %}
+        <p class="relative z-10 mt-4 text-sm text-white/80">{{ card.notes }}</p>
+    {% endif %}
+</article>

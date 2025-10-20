@@ -1,0 +1,57 @@
+{% extends 'layouts/auth.html' %}
+{% block title %}Daftar · Ciben Wallet{% endblock %}
+{% block content %}
+<div class="card-glass rounded-3xl border border-white/20 backdrop-blur-2xl p-8 shadow-2xl">
+    <div class="flex items-center gap-3 mb-6">
+        <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-indigo-500 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 11.75a4 4 0 0 0 0-8 4 4 0 0 0 0 8ZM6.25 20a5.76 5.76 0 0 1 11.5 0ZM19 12h3m-1.5-1.5v3m-17-1.5h3m-1.5-1.5v3" />
+            </svg>
+        </div>
+        <div>
+            <h1 class="text-2xl font-semibold text-white">Buat akun Ciben Wallet</h1>
+            <p class="text-sm text-slate-200/70">Simpan kartu dan dokumen penting Anda dengan aman.</p>
+        </div>
+    </div>
+    <form method="post" class="space-y-5">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.name.label(class_='text-sm font-medium text-slate-200') }}
+            {{ form.name(class_='mt-1 w-full rounded-xl border border-white/20 bg-white/5 text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:border-transparent') }}
+            {% if form.name.errors %}
+                <p class="mt-1 text-sm text-red-300">{{ form.name.errors[0] }}</p>
+            {% endif %}
+        </div>
+        <div>
+            {{ form.email.label(class_='text-sm font-medium text-slate-200') }}
+            {{ form.email(class_='mt-1 w-full rounded-xl border border-white/20 bg-white/5 text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:border-transparent') }}
+            {% if form.email.errors %}
+                <p class="mt-1 text-sm text-red-300">{{ form.email.errors[0] }}</p>
+            {% endif %}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                {{ form.password.label(class_='text-sm font-medium text-slate-200') }}
+                {{ form.password(class_='mt-1 w-full rounded-xl border border-white/20 bg-white/5 text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:border-transparent') }}
+                {% if form.password.errors %}
+                    <p class="mt-1 text-sm text-red-300">{{ form.password.errors[0] }}</p>
+                {% endif %}
+            </div>
+            <div>
+                {{ form.confirm_password.label(class_='text-sm font-medium text-slate-200') }}
+                {{ form.confirm_password(class_='mt-1 w-full rounded-xl border border-white/20 bg-white/5 text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:border-transparent') }}
+                {% if form.confirm_password.errors %}
+                    <p class="mt-1 text-sm text-red-300">{{ form.confirm_password.errors[0] }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div>
+            {{ form.submit(class_='w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-500 to-indigo-500 text-white font-semibold shadow-xl shadow-emerald-800/30 hover:shadow-emerald-700/50 transition') }}
+        </div>
+    </form>
+    <p class="mt-6 text-sm text-slate-200/80 text-center">
+        Sudah punya akun?
+        <a href="{{ url_for('auth.login') }}" class="font-semibold text-indigo-300 hover:text-indigo-200">Masuk</a>
+    </p>
+</div>
+{% endblock %}

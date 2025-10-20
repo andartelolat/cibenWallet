@@ -1,0 +1,31 @@
+<article class="card-glass rounded-2xl border border-white/10 backdrop-blur-xl p-5 flex items-center gap-4">
+    <div class="h-14 w-14 rounded-xl bg-white/10 flex items-center justify-center overflow-hidden">
+        {% if document.mime_type.startswith('image/') %}
+            <img src="{{ url_for('documents.preview_document', doc_id=document.id) }}" alt="{{ document.title }}" class="h-full w-full object-cover">
+        {% elif document.is_pdf() %}
+            <div class="h-full w-full flex items-center justify-center bg-gradient-to-br from-red-500/70 to-red-600/70 text-white font-semibold text-lg">
+                PDF
+            </div>
+        {% else %}
+            <div class="h-full w-full flex items-center justify-center bg-gradient-to-br from-slate-500/60 to-indigo-500/70 text-white font-semibold text-lg">
+                DOC
+            </div>
+        {% endif %}
+    </div>
+    <div class="flex-1 min-w-0">
+        <h3 class="text-base font-semibold text-white truncate">{{ document.title }}</h3>
+        <p class="text-xs text-slate-200/70 truncate">{{ document.description or 'Tidak ada deskripsi' }}</p>
+        <div class="mt-2 flex items-center gap-3 text-[11px] text-slate-300/70">
+            <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/10 uppercase">{{ document.category }}</span>
+            <span>{{ document.created_at.strftime('%d %b %Y') }}</span>
+        </div>
+    </div>
+    <div class="flex flex-col items-end gap-2">
+        <a href="{{ url_for('documents.download_document', doc_id=document.id) }}" class="h-10 w-10 rounded-xl flex items-center justify-center bg-white/10 border border-white/10 text-white hover:bg-white/20 transition" title="Unduh">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v12m0 0 4-4m-4 4-4-4m8 8H8" />
+            </svg>
+        </a>
+        <a href="{{ url_for('documents.edit_document', doc_id=document.id) }}" class="text-xs text-emerald-200 hover:text-emerald-100">Edit</a>
+    </div>
+</article>

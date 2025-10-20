@@ -1,0 +1,62 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Edit Kartu · Ciben Wallet{% endblock %}
+{% block content %}
+<section class="max-w-4xl mx-auto space-y-6">
+    <header>
+        <h1 class="text-3xl font-semibold text-white">Edit Kartu</h1>
+        <p class="text-sm text-slate-200/70">Perbarui informasi kartu Anda.</p>
+    </header>
+    <div class="card-glass rounded-3xl border border-white/10 p-8">
+        <form method="post" enctype="multipart/form-data" class="space-y-5">
+            {{ form.hidden_tag() }}
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    {{ form.card_type.label(class_='text-xs uppercase tracking-widest text-slate-200/70') }}
+                    {{ form.card_type(class_='mt-1 w-full rounded-xl border border-white/10 bg-white/5 text-white') }}
+                </div>
+                <div>
+                    {{ form.color.label(class_='text-xs uppercase tracking-widest text-slate-200/70') }}
+                    {{ form.color(class_='mt-1 w-full rounded-xl border border-white/10 bg-white/5 text-white') }}
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    {{ form.holder_name.label(class_='text-xs uppercase tracking-widest text-slate-200/70') }}
+                    {{ form.holder_name(class_='mt-1 w-full rounded-xl border border-white/10 bg-white/5 text-white') }}
+                </div>
+                <div>
+                    {{ form.identifier.label(class_='text-xs uppercase tracking-widest text-slate-200/70') }}
+                    {{ form.identifier(class_='mt-1 w-full rounded-xl border border-white/10 bg-white/5 text-white') }}
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    {{ form.issuer.label(class_='text-xs uppercase tracking-widest text-slate-200/70') }}
+                    {{ form.issuer(class_='mt-1 w-full rounded-xl border border-white/10 bg-white/5 text-white') }}
+                </div>
+                <div>
+                    {{ form.notes.label(class_='text-xs uppercase tracking-widest text-slate-200/70') }}
+                    {{ form.notes(class_='mt-1 w-full rounded-xl border border-white/10 bg-white/5 text-white', rows=3) }}
+                </div>
+            </div>
+            <div>
+                {{ form.card_image.label(class_='text-xs uppercase tracking-widest text-slate-200/70') }}
+                {{ form.card_image(class_='mt-1 w-full text-sm text-slate-200 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/20') }}
+                <p class="mt-1 text-xs text-slate-300/70">Kosongkan jika tidak mengganti foto kartu.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                {{ form.submit(class_='px-5 py-3 rounded-xl bg-emerald-500/80 text-white font-semibold hover:bg-emerald-500 transition') }}
+                <a href="{{ url_for('cards.list_cards') }}" class="px-5 py-3 rounded-xl bg-white/10 border border-white/10 text-white">Batal</a>
+            </div>
+        </form>
+        {% if card.card_image %}
+            <div class="card-glass rounded-2xl border border-white/10 p-6">
+                <p class="text-sm text-slate-200/80 mb-3">Foto kartu saat ini:</p>
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <img src="{{ url_for('cards.card_image', card_id=card.id) }}" alt="Foto kartu" class="w-full h-48 object-cover">
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id" x-data="cibenTheme()" :class="{ 'dark': isDark }" x-init="init(); if({{ 'true' if dark_mode_default else 'false' }}) { isDark = true; apply(); }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ciben Wallet{% endblock %}</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-emerald-900 text-slate-100 min-h-screen flex items-center justify-center">
+    <main class="w-full max-w-md mx-auto px-6">
+        {% include 'components/toaster.html' %}
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

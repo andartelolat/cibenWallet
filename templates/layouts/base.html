@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id" x-data="cibenTheme()" :class="{ 'dark': isDark }" x-init="init()">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ciben Wallet{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/wallet.svg') }}">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecf2ff',
+                            500: '#6366f1',
+                            600: '#4f46e5'
+                        },
+                        accent: {
+                            400: '#34d399',
+                            500: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+    <div class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-900/70 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+        {% include 'components/navbar.html' %}
+        <main class="flex-1 w-full mx-auto px-4 sm:px-8 py-8">
+            {% include 'components/toaster.html' %}
+            {% block content %}{% endblock %}
+        </main>
+        {% include 'components/footer.html' %}
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
